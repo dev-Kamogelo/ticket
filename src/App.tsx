@@ -1,9 +1,20 @@
 import './App.css'
+import { useState } from 'react';
+import Header from './components/Header';
+import ContactPage from './pages/ContactPage';
+//import TicketPage from './pages/TicketPage';
 
 function App() {
+  const [page, setPage] = useState('contact')
+
   return (
     <div>
-      <h1>We Can Begin</h1>
+      <Header onNavigation={setPage}/>
+
+      <div>
+        {page === 'contact' && <ContactPage />}
+        {/*{page === 'tickets' && <TicketPage />}*/}
+      </div>
     </div>
   )
 }
